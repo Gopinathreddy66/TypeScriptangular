@@ -27,8 +27,7 @@ When you select a bar, DevTools displays useful information about it including:
 
 - A bar chart with all the components and directives that it captured during this cycle
 - How much time Angular spent running change detection in this cycle.
-- An estimated frame rate as experienced by the user.
-- The source which triggered change detection.
+- An estimated frame rate as experienced by the user (if below 60fps)
 
 <img src="assets/images/guide/devtools/profiler-selected-bar.png" alt="A screenshot of the 'Profiler' tab. A single bar has been selected by the user and a nearby dropdown menu displays 'Bar chart`, showing a second bar chart underneath it. The new chart has two bars which take up the majority of the space, one labeled `TodosComponent` and the other labeled `NgForOf`. The other bars are small enough to be negligible in comparison.">
 
@@ -37,6 +36,8 @@ When you select a bar, DevTools displays useful information about it including:
 The bar chart displayed after clicking on a change detection cycle displays a detailed view about how much time your application spent running change detection in that particular component or directive.
 
 This example shows the total time spent by the `NgForOf` directive and which method was called on it.
+
+<!-- TODO should we keep the methods, it looks like its only the lifecycle hooks -->
 
 <img src="assets/images/guide/devtools/directive-details.png" alt="A screenshot of the 'Profiler' tab where the `NgForOf` bar is selected. A detailed view of `NgForOf` is visible to the right where it lists 'Total time spent: 1.76 ms'. It includes a with exactly one row, listing `NgForOf` as a directives with an `ngDoCheck` method which took 1.76 ms. It also includes a list labeled 'Parent Hierarchy' containing the parent components of this directive.">
 
