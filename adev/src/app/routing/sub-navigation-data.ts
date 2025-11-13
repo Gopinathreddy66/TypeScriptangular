@@ -437,6 +437,12 @@ const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
                 contentPath: 'guide/forms/signals/overview',
                 status: 'new',
               },
+              {
+                label: 'Field state management',
+                path: 'guide/forms/signals/field-state-management',
+                contentPath: 'guide/forms/signals/field-state-management',
+                status: 'new',
+              },
             ],
           },
           {
