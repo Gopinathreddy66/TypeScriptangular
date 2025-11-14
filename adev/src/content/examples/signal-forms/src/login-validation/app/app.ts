@@ -18,10 +18,10 @@ export class App {
     password: '',
   });
 
-  loginForm = form(this.loginModel, (p) => {
-    required(p.email, {message: 'Email is required'});
-    email(p.email, {message: 'Enter a valid email address'});
-    required(p.password, {message: 'Password is required'});
+  loginForm = form(this.loginModel, (fieldPath) => {
+    required(fieldPath.email, {message: 'Email is required'});
+    email(fieldPath.email, {message: 'Enter a valid email address'});
+    required(fieldPath.password, {message: 'Password is required'});
   });
 
   onSubmit(event: Event) {
