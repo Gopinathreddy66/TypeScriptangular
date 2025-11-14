@@ -141,14 +141,17 @@ Choose one of the following browser providers based on your needs:
 - **Preview**: `@vitest/browser-preview` for Webcontainer environments (like StackBlitz).
 
 <docs-code-multifile>
-  <docs-code header="pnpm" language="shell">
-    pnpm add -D @vitest/browser-playwright playwright
-  </docs-code>
   <docs-code header="npm" language="shell">
     npm install --save-dev @vitest/browser-playwright playwright
   </docs-code>
   <docs-code header="yarn" language="shell">
     yarn add --dev @vitest/browser-playwright playwright
+  </docs-code>
+  <docs-code header="pnpm" language="shell">
+    pnpm add -D @vitest/browser-playwright playwright
+  </docs-code>
+  <docs-code header="bun" language="shell">
+    bun add --dev @vitest/browser-playwright playwright
   </docs-code>
 </docs-code-multifile>
 
@@ -167,32 +170,6 @@ Headless mode is enabled automatically if the `CI` environment variable is set. 
 ## Other test frameworks
 
 You can also unit test an Angular application with other testing libraries and test runners. Each library and runner has its own distinctive installation procedures, configuration, and syntax.
-
-## Test file name and location
-
-Inside the `src/app` folder, the Angular CLI generates a test file for the `App` named `app.spec.ts`.
-
-IMPORTANT: The test file extension **must be `.spec.ts` or `.test.ts`** so that tooling can identify it as a file with tests (also known as a _spec_ file).
-
-The `app.ts` and `app.spec.ts` files are siblings in the same folder. The root file names (`app`) are the same for both files.
-
-Adopt these two conventions in your own projects for every kind of test file.
-
-### Place your spec file next to the file it tests
-
-It's a good practice to put unit test spec files in the same folder as the application source code files that they test:
-
-- Such tests are painless to find.
-- You see at a glance if a part of your application lacks tests.
-- Nearby tests can reveal how a part works in context.
-- When you move the source, you remember to move the test.
-- When you rename the source file, you remember to rename the test file.
-
-### Place your spec files in a test folder
-
-Application integration specs can test the interactions of multiple parts spread across folders and modules. They don't belong to any single part, so they don't have a natural home next to any one file.
-
-It's often better to create an appropriate folder for them in the `tests` directory.
 
 ## Testing in continuous integration
 
