@@ -443,6 +443,12 @@ const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
                 contentPath: 'guide/forms/signals/models',
                 status: 'new',
               },
+              {
+                label: 'Custom controls',
+                path: 'guide/forms/signals/custom-controls',
+                contentPath: 'guide/forms/signals/custom-controls',
+                status: 'new',
+              },
             ],
           },
           {
