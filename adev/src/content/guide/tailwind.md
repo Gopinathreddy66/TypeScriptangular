@@ -8,18 +8,18 @@
 
 First, create a new Angular project if you don't have one set up already.
 
-<docs-code language="shell">
+```shell
 ng new my-project
 cd my-project
-</docs-code>
+```
 
 ### 2. Install Tailwind CSS
 
 Next, open a terminal in your Angular project's root directory and run the following command to install Tailwind CSS and its peer dependencies:
 
-<docs-code language="shell">
+```shell
 npm install tailwindcss @tailwindcss/postcss postcss
-</docs-code>
+```
 
 ### 3. Configure PostCSS Plugins
 

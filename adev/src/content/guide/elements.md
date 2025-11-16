@@ -19,9 +19,7 @@ Once a custom element is added to the DOM for any page, it looks and behaves lik
 To add the `@angular/elements` package to your workspace, run the following command:
 
 ```shell
-
 npm install @angular/elements --save
-
 ```
 
 ### How it works
