@@ -12,9 +12,7 @@ The project you create with the CLI is immediately ready to test.
 Just run the [`ng test`](cli/test) CLI command:
 
 ```shell
-
 ng test
-
 ```
 
 The `ng test` command builds the application in _watch mode_ and launches the [Vitest test runner](https://vitest.dev).
@@ -46,9 +44,7 @@ The Angular CLI takes care of the Vitest configuration for you. It constructs th
 If you want to customize Vitest, you can create a `vitest-base.config.ts` by running the following command:
 
 ```shell
-
 ng generate config vitest
-
 ```
 
 IMPORTANT: Using a custom `vitest-base.config.ts` provides powerful customization options. However, the Angular team does not provide support for the specific contents of this file or for any third-party plugins used within it.
