@@ -41,12 +41,25 @@ export function migrate(options: Options): Rule {
       },
       afterProgramCreation: (info, fs) => {
         const analysisPath = fs.resolve(options.analysisDir);
+        const migrationPath = fs.resolve(options.path);
 
         // Support restricting the analysis to subfolders for larger projects.
         if (analysisPath !== '/') {
-          info.sourceFiles = info.sourceFiles.filter((sf) => sf.fileName.startsWith(analysisPath));
-          info.fullProgramSourceFiles = info.fullProgramSourceFiles.filter((sf) =>
-            sf.fileName.startsWith(analysisPath),
+          info.sourceFiles = info.sourceFiles.filter(
+            (sf) => sf.fileName.startsWith(analysisPath + '/') || sf.fileName === analysisPath,
+          );
+          info.fullProgramSourceFiles = info.fullProgramSourceFiles.filter(
+            (sf) => sf.fileName.startsWith(analysisPath + '/') || sf.fileName === analysisPath,
+          );
+        }
+
+        // Also filter by migration path to avoid analyzing files outside the path
+        if (migrationPath !== analysisPath && migrationPath !== '/') {
+          info.sourceFiles = info.sourceFiles.filter(
+            (sf) => sf.fileName.startsWith(migrationPath + '/') || sf.fileName === migrationPath,
+          );
+          info.fullProgramSourceFiles = info.fullProgramSourceFiles.filter(
+            (sf) => sf.fileName.startsWith(migrationPath + '/') || sf.fileName === migrationPath,
           );
         }
       },

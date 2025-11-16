@@ -35,6 +35,15 @@ export function migrate(options: Options): Rule {
           context.logger.info(`Running migration for: ${tsconfigPath}...`);
         }
       },
+      afterProgramCreation: (info, fs) => {
+        const pathToMigrate = fs.resolve(options.path);
+
+        // Filter source files to only include those in the specified path
+        info.sourceFiles = info.sourceFiles.filter((sf) => {
+          // Ensure we match the exact directory, not just a prefix
+          return sf.fileName.startsWith(pathToMigrate + '/') || sf.fileName === pathToMigrate;
+        });
+      },
       beforeUnitAnalysis: (tsconfigPath) => {
         context.logger.info(`Scanning for component tags: ${tsconfigPath}...`);
       },
