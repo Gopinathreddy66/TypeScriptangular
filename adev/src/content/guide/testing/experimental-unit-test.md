@@ -9,19 +9,15 @@ The `application` build system is the default for all newly created projects.
 
 Some packages are required for the new builder to work. In order to install the new packages, run the following command :
 
-<docs-code language="bash">
-
+```bash
 npm install vitest jsdom --save-dev
-
-</docs-code>
+```
 
 If no other projects in your workspace use Karma, run the following command to uninstall the corresponding packages :
 
-<docs-code language="bash">
-
+```bash
 npm uninstall karma karma-chrome-launcher karma-coverage karma-jasmine karma-jasmine-html-reporter --save-dev
-
-</docs-code>
+```
 
 ## Set up testing
 
@@ -30,7 +26,7 @@ The Angular CLI includes the test system within a new project but must be config
 The project you create with the CLI is setup to use the `karma` test system by default.
 To change to the experimental unit test system, update the `test` target as follows:
 
-<docs-code language="json">
+```json
 "test": {
   "builder": "@angular/build:unit-test",
   "options": {
@@ -39,7 +35,7 @@ To change to the experimental unit test system, update the `test` target as foll
     "buildTarget": "::development"
   }
 }
-</docs-code>
+```
 
 The `buildTarget` operates similarly to the option available to the development server.
 The `build` target configures build options for the tests.
